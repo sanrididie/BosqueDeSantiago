@@ -163,7 +163,7 @@ function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth
       x.fillRect(Math.random()*size,Math.random()*size,1+Math.random()*5,1+Math.random()*9)}
     const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.encoding=THREE.sRGBEncoding;return t}
   const rockTex=new THREE.TextureLoader().load('textures/piedra.png');rockTex.wrapS=rockTex.wrapT=THREE.RepeatWrapping;rockTex.encoding=THREE.sRGBEncoding;
-  const rockMat=new THREE.MeshStandardMaterial({map:rockTex,roughness:.95,metalness:0,flatShading:true});
+  const rockMat=new THREE.MeshLambertMaterial({map:rockTex});
   // rocas grandes saliendo del suelo
   for(let i=0;i<90;i++){const side=i%2?1:-1;
     const r=.5+Math.random()*1.6;
