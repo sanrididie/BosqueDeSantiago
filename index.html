@@ -166,10 +166,10 @@ function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth
   const rockMat=new THREE.MeshLambertMaterial({map:rockTex});
   // rocas grandes saliendo del suelo
   for(let i=0;i<90;i++){const side=i%2?1:-1;
-    const r=.5+Math.random()*1.6;
+    const r=.35+Math.random()*.75;
     const rock=new THREE.Mesh(new THREE.DodecahedronGeometry(r,0),rockMat);
     const px=side*(2.2+Math.random()*16),pz=30-Math.random()*95;
-    rock.position.set(px,H(px,pz)+r*.35,pz);
+    rock.position.set(px,H(px,pz)+r*.18,pz);
     rock.scale.set(1,.65+Math.random()*.5,.8+Math.random()*.5);
     rock.rotation.set(Math.random()*3,Math.random()*3,Math.random()*3);
     rock.castShadow=true;rock.receiveShadow=true;scene.add(rock)}
@@ -200,6 +200,54 @@ function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth
     scene.add(cl);window._clouds.push(cl)}
   // rayos del sol más fuertes entre hojas
   rays.forEach(r=>{r.base=Math.min(.3,(r.base||.1)*1.9)});
+})();
+
+// ☀️ Como la imagen de Santiago
+(function(){
+  // colores vivos como la foto
+  renderer.domElement.style.filter='saturate(1.35) contrast(1.08) brightness(1.06)';
+  scene.fog.color.set(0xa8d4f0);
+  // sol grande en el centro con rayos
+  const sc=document.createElement('canvas');sc.width=sc.height=512;
+  const sx=sc.getContext('2d');
+  const gr=sx.createRadialGradient(256,256,8,256,256,256);
+  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.14,'rgba(255,252,220,1)');
+  gr.addColorStop(.32,'rgba(255,240,170,.55)');gr.addColorStop(1,'rgba(255,240,170,0)');
+  sx.fillStyle=gr;sx.fillRect(0,0,512,512);
+  sx.strokeStyle='rgba(255,248,200,.75)';sx.lineWidth=5;
+  for(let i=0;i<16;i++){const a=i/16*Math.PI*2;
+    sx.beginPath();sx.moveTo(256+Math.cos(a)*52,256+Math.sin(a)*52);
+    sx.lineTo(256+Math.cos(a)*150,256+Math.sin(a)*150);sx.stroke()}
+  const sunSprite=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(sc),transparent:true,depthWrite:false}));
+  sunSprite.scale.set(105,105,1);sunSprite.position.set(6,86,-230);scene.add(sunSprite);
+  // camino dorado de reflejo en el lago
+  const pos=[];for(let i=0;i<900;i++){
+    const z=-56-Math.random()*80,spread=2+(-z-56)*.16;
+    pos.push(4+(Math.random()-.5)*spread*2,.42,z)}
+  const refl=new THREE.Points(new THREE.BufferGeometry(),
+    new THREE.PointsMaterial({color:0xffe9a8,size:.85,transparent:true,opacity:.95}));
+  refl.geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  scene.add(refl);window._refl=refl;
+  // nubes blancas esponjadas
+  const cm=new THREE.MeshLambertMaterial({color:0xffffff,transparent:true,opacity:.95});
+  for(let i=0;i<20;i++){const cl=new THREE.Group();
+    for(let j=0;j<6;j++){const m=new THREE.Mesh(new THREE.SphereGeometry(3+Math.random()*4.5,10,8),cm);
+      m.position.set(j*4.4-11,Math.random()*1.8,Math.random()*3);m.scale.y=.45;cl.add(m)}
+    cl.position.set((Math.random()-.5)*300,66+Math.random()*30,-120-Math.random()*110);
+    scene.add(cl);if(window._clouds)window._clouds.push(cl)}
+  // arbustos verdes brillantes junto al camino
+  const bushMat=new THREE.MeshLambertMaterial({color:0x4caf2e});
+  const bushMat2=new THREE.MeshLambertMaterial({color:0x66c93a});
+  for(let i=0;i<90;i++){const side=i%2?1:-1;
+    const b=new THREE.Mesh(new THREE.SphereGeometry(.8+Math.random()*.9,9,7),i%3?bushMat:bushMat2);
+    const px=side*(3+Math.random()*8),pz=28-Math.random()*80;
+    b.position.set(px,H(px,pz)+.55,pz);b.scale.y=.72;scene.add(b)}
+  // pasto alto verde
+  const gPos=[];for(let i=0;i<1600;i++){const x=(Math.random()-.5)*60,z=30-Math.random()*90;
+    gPos.push(x,H(x,z)+.45,z)}
+  const gGeo=new THREE.BufferGeometry();
+  gGeo.setAttribute('position',new THREE.Float32BufferAttribute(gPos,3));
+  scene.add(new THREE.Points(gGeo,new THREE.PointsMaterial({color:0x58c93c,size:.5,transparent:true,opacity:.95})));
 })();
 const clock=new THREE.Clock();let bob=0;
 renderer.setAnimationLoop(()=>{
