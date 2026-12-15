@@ -249,6 +249,15 @@ function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth
   gGeo.setAttribute('position',new THREE.Float32BufferAttribute(gPos,3));
   scene.add(new THREE.Points(gGeo,new THREE.PointsMaterial({color:0x58c93c,size:.16,transparent:true,opacity:.9})));
 })();
+
+// 🌄 Fondo como la imagen de Santiago
+(function(){
+  const tex=new THREE.TextureLoader().load('fondo.png');
+  tex.encoding=THREE.sRGBEncoding;
+  const bg=new THREE.Mesh(new THREE.PlaneGeometry(520,260),
+    new THREE.MeshBasicMaterial({map:tex,fog:false}));
+  bg.position.set(0,72,-265);scene.add(bg);
+})();
 const clock=new THREE.Clock();let bob=0;
 renderer.setAnimationLoop(()=>{
  const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;
