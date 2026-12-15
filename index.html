@@ -205,7 +205,7 @@ function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth
 // ☀️ Como la imagen de Santiago
 (function(){
   // colores vivos como la foto
-  renderer.domElement.style.filter='saturate(1.35) contrast(1.08) brightness(1.06)';
+  renderer.domElement.style.filter='saturate(1.22) contrast(1.06) brightness(1.02)';
   scene.fog.color.set(0xa8d4f0);
   // sol grande en el centro con rayos
   const sc=document.createElement('canvas');sc.width=sc.height=512;
@@ -236,18 +236,18 @@ function resize(){renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth
     cl.position.set((Math.random()-.5)*300,66+Math.random()*30,-120-Math.random()*110);
     scene.add(cl);if(window._clouds)window._clouds.push(cl)}
   // arbustos verdes brillantes junto al camino
-  const bushMat=new THREE.MeshLambertMaterial({color:0x4caf2e});
-  const bushMat2=new THREE.MeshLambertMaterial({color:0x66c93a});
+  const bushMat=new THREE.MeshLambertMaterial({color:0x2f7d24});
+  const bushMat2=new THREE.MeshLambertMaterial({color:0x3d9430});
   for(let i=0;i<90;i++){const side=i%2?1:-1;
-    const b=new THREE.Mesh(new THREE.SphereGeometry(.8+Math.random()*.9,9,7),i%3?bushMat:bushMat2);
-    const px=side*(3+Math.random()*8),pz=28-Math.random()*80;
+    const b=new THREE.Mesh(new THREE.SphereGeometry(.45+Math.random()*.5,9,7),i%3?bushMat:bushMat2);
+    const px=side*(4.5+Math.random()*9),pz=28-Math.random()*80;
     b.position.set(px,H(px,pz)+.55,pz);b.scale.y=.72;scene.add(b)}
   // pasto alto verde
   const gPos=[];for(let i=0;i<1600;i++){const x=(Math.random()-.5)*60,z=30-Math.random()*90;
     gPos.push(x,H(x,z)+.45,z)}
   const gGeo=new THREE.BufferGeometry();
   gGeo.setAttribute('position',new THREE.Float32BufferAttribute(gPos,3));
-  scene.add(new THREE.Points(gGeo,new THREE.PointsMaterial({color:0x58c93c,size:.5,transparent:true,opacity:.95})));
+  scene.add(new THREE.Points(gGeo,new THREE.PointsMaterial({color:0x58c93c,size:.16,transparent:true,opacity:.9})));
 })();
 const clock=new THREE.Clock();let bob=0;
 renderer.setAnimationLoop(()=>{
