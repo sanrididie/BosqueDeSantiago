@@ -22,7 +22,7 @@ const sm=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 const mixc=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),cl=(v,a,b)=>Math.min(b,Math.max(a,v));
 const touch=matchMedia('(pointer:coarse)').matches;
 const renderer=new THREE.WebGLRenderer({antialias:!touch});
-renderer.setPixelRatio(touch?1:Math.min(devicePixelRatio,1.5));
+renderer.setPixelRatio(touch?0.75:1);
 renderer.outputEncoding=THREE.sRGBEncoding;
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFShadowMap;renderer.powerPreference="high-performance";
 const cv=renderer.domElement;document.body.appendChild(cv);
@@ -131,7 +131,7 @@ const bush=new THREE.Mesh(lg,new THREE.MeshLambertMaterial({map:LT,alphaTest:.5,
 bush.frustumCulled=false;bush.receiveShadow=true;scene.add(bush);
 
 /* Luces */
-const sun=new THREE.DirectionalLight(0xfff0d8,3.2);sun.castShadow=true;sun.shadow.mapSize.set(touch?1024:2048,touch?1024:2048);
+const sun=new THREE.DirectionalLight(0xfff0d8,3.2);sun.castShadow=true;sun.shadow.mapSize.set(touch?512:1024,touch?512:1024);
 const sc=sun.shadow.camera;sc.left=sc.bottom=-42;sc.right=sc.top=42;sc.near=1;sc.far=300;sun.shadow.bias=-.0004;sun.shadow.normalBias=.06;scene.add(sun,sun.target);
 scene.add(new THREE.HemisphereLight(0xa8c8ff,0x4a5a3a,1.05));
 
